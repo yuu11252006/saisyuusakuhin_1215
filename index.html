@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOUND GUIDE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff5500;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: #ff5500;
+}
+
+section {
+  display: none;
+  padding: 50px 8%;
+  min-height: 75vh;
+}
+
+section.active {
+  display: block;
+}
+
+h1 {
+  font-size: 45px;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+button {
+  background: #ff5500;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #d94700;
+}
+
+/* PICK UP */
+
+.songs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.song {
+  width: 200px;
+  background: #202020;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.song img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.song a {
+  color: white;
+  text-decoration: none;
+}
+
+.song a:hover {
+  color: #ff5500;
+}
+
+/* ARTIST */
+
+.artists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.artist-card {
+  width: 180px;
+  background: #202020;
+  padding: 15px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.artist-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* FADE */
+
+.fade {
+  animation: fadein 0.8s ease;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile {
+  background: #202020;
+  padding: 30px;
+  max-width: 500px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 1px solid #333;
+}
+
+@media (max-width: 600px) {
+  header {
+    display: block;
+  }
+
+  nav {
+    margin-top: 20px;
+  }
+
+  nav a {
+    margin-right: 10px;
+    margin-left: 0;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .song {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SOUND GUIDE</div>
+
+  <nav>
+    <a onclick="showPage('home')">HOME</a>
+    <a onclick="showPage('artists')">ARTIST</a>
+    <a onclick="showPage('account')">MY ACCOUNT</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+  <h1>FIND YOUR<br>NEW SOUND.</h1>
+
+  <p>
+    自分のお気に入りの音楽やアーティストを紹介するサイト。<br>
+    新しい音楽との出会いを楽しもう。
+  </p>
+
+  <button onclick="showPage('artists')">
+    ARTISTを見る
+  </button>
+
+  <h2 style="margin-top:70px;">PICK UP</h2>
+
+  <div class="songs">
+
+    <div class="song fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Recording">
+      <h3>Recording</h3>
+      <p>yvnlazy</p>
+      <a href="https://soundcloud.com/" target="_blank">
+        曲を聴く →
+      </a>
+    </div>
+
+    <div class="song fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Elle">
+      <h3>夜の街</h3>
+      <p>Elle</p>
+      <a href="https://soundcloud.com/" target="_blank">
+        曲を聴く →
+      </a>
+    </div>
+
+    <div class="song fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Poolside">
+      <h3>Poolside</h3>
+      <p>Kegon</p>
+      <a href="https://soundcloud.com/" target="_blank">
+        曲を聴く →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ARTIST -->
+<section id="artists">
+
+  <h1>ARTIST</h1>
+  <p>おすすめのアーティストを紹介。</p>
+
+  <div class="artists">
+
+    <div class="artist-card fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Kianna">
+      <h3>Kianna</h3>
+      <p>おすすめアーティスト</p>
+    </div>
+
+    <div class="artist-card fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Kegon">
+      <h3>Kegon</h3>
+      <p>おすすめアーティスト</p>
+    </div>
+
+    <div class="artist-card fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=yvnlazy">
+      <h3>yvnlazy</h3>
+      <p>おすすめアーティスト</p>
+    </div>
+
+    <div class="artist-card fade">
+      <img src="https://placehold.co/300x300/333333/ffffff?text=Elle">
+      <h3>Elle</h3>
+      <p>おすすめアーティスト</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account">
+
+  <h1>MY ACCOUNT</h1>
+
+  <div class="profile">
+    <h2>Yuu</h2>
+    <p>好きな音楽：Japanese Hip-Hop</p>
+    <p>好きなアーティスト：Kianna / Kegon / Elle</p>
+    <p>好きな音楽サービス：SoundCloud</p>
+  </div>
+
+</section>
+
+<footer>
+  © SOUND GUIDE
+</footer>
+
+<script>
+
+// ページを切り替える
+function showPage(pageId) {
+
+  const pages = document.querySelectorAll("section");
+
+  pages.forEach(function(page) {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  // 表示するときにアニメーションをつける
+  const cards = document.getElementById(pageId)
+    .querySelectorAll(".fade");
+
+  cards.forEach(function(card) {
+    card.style.animation = "none";
+    card.offsetHeight;
+    card.style.animation = "fadein 0.8s ease";
+  });
+
+}
+
+</script>
+
+</body>
+</html>
